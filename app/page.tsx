@@ -11,6 +11,7 @@ export default async function HomePage() {
     <section>
       <h1>Блог</h1>
       <PostForm />
+      <p><a href="/api/posts/export" download>Скачать JSON</a></p>
 
       {posts.length === 0 ? (
         <p className="muted">Постов пока нет — создайте первый.</p>
