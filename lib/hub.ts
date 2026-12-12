@@ -2,8 +2,12 @@ import type { Message } from './types';
 
 type Listener = (message: Message) => void;
 
-// В одном инстансе достаточно Set; при нескольких инстансах нужен Redis/pub-sub
-const listeners = new Set<Listener>();
+const chatServer = globalThis as typeof globalThis & {
+  practicumChatListeners?: Set<Listener>;
+};
+
+// Оба маршрута чата используют один набор подписчиков в процессе Next.js.
+const listeners = (chatServer.practicumChatListeners ??= new Set<Listener>());
 
 export function subscribe(listener: Listener): () => void {
   listeners.add(listener);
